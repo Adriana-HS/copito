@@ -1,7 +1,7 @@
 # Me derrito, camba
 **Copito y la primera nieve de Sofía** · Santa Cruz de la Sierra · 36 °C
 
-[**Jugar en el navegador**](https://copito-me-derrito-camba.vercel.app/) · [Figuras y proceso con Tripo](TRIPO.md) · [QR](docs/jugar.png)
+[**Jugar en el navegador**](https://copito-me-derrito-camba.vercel.app/) · [Figuras y proceso con Tripo](TRIPO.md) · [Guion para el jurado](demo/jurado.md) · [QR](docs/jugar.png)
 
 ![Copito cruza la plaza con la carta de Sofía, su sombrero de saó y el 79 detrás](public/copito.webp)
 
