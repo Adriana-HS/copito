@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#08163b">
-  <title>Copito · 15 segundos para Navidad</title>
+  <title>Copito · ¡Me derrito, camba!</title>
   <link rel="icon" href="./snow.svg">
   <link rel="preload" href="./copito.webp" as="image">
 </head>
 <body>
   <main id="home">
     <div id="motes"></div>
-    <div class="location"><i data-icon="pin"></i> Santa Cruz de la Sierra <span>·</span> 35 °C</div>
+    <div class="location"><i data-icon="pin"></i> Santa Cruz de la Sierra <span>·</span> 36 °C</div>
     <div class="title">
       <h1 aria-label="Copito"><span>Copito</span><b>✦</b><b>✦</b></h1>
-      <h2>15 segundos para Navidad</h2>
+      <h2>¡Me derrito, camba!</h2>
       <div class="choices">
         <button id="start" class="primary"><i data-icon="play"></i>Jugar</button>
         <button id="guide" class="secondary"><i data-icon="help"></i>Cómo jugar</button>
@@ -22,20 +22,39 @@
     </div>
     <div id="record" hidden></div>
   </main>
-  <section id="game" hidden aria-label="Sala de Nochebuena">
-    <div id="world"></div>
-    <div id="tags"></div>
-    <header>
-      <div class="round"><span id="turn"></span><div id="echoes"></div></div>
-      <div class="time"><i data-icon="timer"></i><strong id="time">15</strong><small>s</small><div class="bar"><div></div></div></div>
-    </header>
-    <footer>
-      <button class="circle" id="undo" title="Deshacer última copia (Z)" aria-label="Deshacer última copia"><i data-icon="undo"></i></button>
-      <div id="hint" aria-live="polite"></div>
-      <button id="save" class="primary"><span></span><kbd>Espacio</kbd></button>
-    </footer>
-    <div id="flash" hidden><i data-icon="rewind"></i><span></span></div>
+  <section id="letter" hidden>
+    <article>
+      <img src="./ruta.webp" alt="Dibujo de Sofía. Una ruta entre la Catedral, un micro verde y blanco, el mercado y su casa.">
+      <div class="paper">
+        <div class="stamp">Santa Cruz de la Sierra · 24 dic.</div>
+        <blockquote>Querido Papá Noel,<br>este año no quiero juguetes. Solo quiero conocer la nieve.<br><span>Con cariño, Sofía ♡</span></blockquote>
+        <p>En el Polo Norte, Copito encontró esta carta sin entregar. Se escondió en el trineo y cayó en plena plaza cruceña. ¡A 36 °C!</p>
+        <button class="primary" id="go">¡Vamos, Copito!</button>
+      </div>
+    </article>
+    <button id="back" class="secondary">Volver al inicio</button>
   </section>
+  <section id="game" hidden aria-label="Recorrido hasta Sofía">
+    <div id="world"></div>
+    <div id="hud">
+      <div id="health">
+        <img src="./snow.svg" alt="Nieve">
+        <div class="gauge"><span id="amount"></span></div>
+        <strong id="percent">100 %</strong>
+        <div class="weather"><span id="degrees">36 °C</span> · <span id="zone">Sol</span></div>
+      </div>
+      <div id="progress">
+        <div><span id="district"></span><small id="distance"></small></div>
+        <div class="track"><div id="travel"></div><b></b><b></b><b></b><i data-icon="heart"></i></div>
+      </div>
+      <div id="toast" role="status"></div>
+      <div id="controls"></div>
+      <div id="stick" aria-label="Arrastrá para moverte"><span></span></div>
+      <div id="warn" hidden></div>
+    </div>
+    <div id="loading">Preparando la plaza…</div>
+  </section>
+  <audio id="theme" loop preload="none" src="./estrella-del-sur.mp3"></audio>
   <nav>
     <button class="circle" id="sound" title="Sonido" aria-label="Silenciar efectos"><i data-icon="sound"></i></button>
     <button class="circle" id="expand" title="Pantalla completa" aria-label="Pantalla completa"><i data-icon="expand"></i></button>
@@ -51,3 +70,4 @@
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
+

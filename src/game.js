@@ -1,96 +1,234 @@
-export const DURATION = 15
-export const SPEED = 4.7
-export const spots = [
-  { id:'tree', x:-4.4, z:-1.45, label:'Sostener árbol', done:'Árbol firme', icon:'tree' },
-  { id:'oven', x:4.4, z:-1.45, label:'Apagar horno', done:'Horno apagado', icon:'fire' },
-  { id:'dog', x:-4.4, z:2.35, label:'Distraer al perro', done:'Panetón a salvo', icon:'bone' },
-  { id:'lights', x:4.4, z:2.35, label:'Prender luces', done:'Luces prendidas', icon:'bulb' },
-  { id:'sofia', x:0, z:-2.06, label:'Ir con Sofía', done:'Con Sofía', icon:'heart' }
-]
-export const pads = ['tree','dog','lights']
-const spawn = () => ({x:0,z:1.6,angle:0,t:0})
-export function spotAt(p){
-  return spots.find(s=>Math.hypot(s.x-p.x,s.z-p.z) <= .87)?.id
+export const LENGTH=420
+export const names=['Plaza 24 de Septiembre','La calle del caos','Mercado Siete Calles','El barrio de Sofía']
+export const abilities={
+  dash:{name:'Impulso',key:'Shift',cost:5,cd:1.6},
+  ball:{name:'Bola',key:'F',cost:8,cd:.75},
+  slide:{name:'Deslizá',key:'C',cost:3,cd:4},
+  freeze:{name:'Congelá',key:'E',cost:12,cd:10},
+  jump:{name:'Salto',key:'Espacio',cost:0,cd:.9}
 }
-
-// Record poses rather than re-simulating input. Echoes don't collide or drift.
-export function poseAt(frames,t){
-  let a=0, b=frames.length-1
-  if(t>=frames[b].t) return frames[b]
-  while(b-a>1){
-    const mid=(a+b)>>1
-    if(frames[mid].t<=t) a=mid
-    else b=mid
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
+export function course(){
+  const list=[]
+  function add(kind,x,s,options={}){list.push({kind,x,s,...options})}
+  function palm(x,s){
+    add('palm',x,s)
+    add('shade',x*.55,s+1,{radius:2.8})
   }
-  const p=frames[a], q=frames[b]
-  const f=(t-p.t)/(q.t-p.t || 1)
-  return { x:p.x+(q.x-p.x)*f, z:p.z+(q.z-p.z)*f, angle:q.angle, t }
+  function crossing(s,dir,phase,moto=false){
+    add(moto?'moto':'micro',dir*-9,s,{dir,phase,speed:moto?6.8:4.7})
+  }
+  for(const [x,s] of [[-4,10],[4.3,25],[-4.1,42],[4,55],[-4.1,70],[4.2,90],[-4.1,103],[4,136],[-4,167],[4,203],[-4,264],[4,318],[-4,341]])palm(x,s)
+  for(const [x,s] of [[-1,7],[2,9],[1,8],[-3,23],[1.4,35],[-1.5,63],[.5,65],[2,67],[3,91]])add('dove',x,s)
+  for(const [x,s] of [[1.6,16],[-1.9,30],[0,47],[-2.2,59],[2.8,76],[0,85],[2,100],[-1,332],[3,353],[-3,371],[0,391]])add('bench',x,s)
+  for(const [x,s] of [[4.3,36],[-4.2,82],[-4,116],[4,152],[4,217],[-4,247],[4,293],[-4,324],[4,362]]){
+    add('cart',x,s)
+    add('somo',x*.48,s-1.4)
+  }
+  for(const [x,s] of [[-1.8,20],[3,48],[-2,72],[2.8,96],[1.2,119],[-2,141],[2.2,164],[-3.5,183],[2,204],[-2.2,224],[3.5,254],[-3,287],[2,310],[-3.2,334],[1.8,363],[-2.7,383],[2.8,401]])add('ice',x,s)
+  for(const [i,s] of [111,126,132,145,160,171,178,191,199].entries()){
+    crossing(s,i%2?1:-1,(i*7)%19,i%3===1)
+  }
+  for(const [x,s] of [[-2,123],[2,156],[0,188],[2.3,212],[1,228],[-3.1,229],[-1.6,229],[.2,243],[1.6,243],[2.9,243],[-2,261],[0,277],[-1.4,277],[2,298],[3.4,298],[1,329],[0,349],[1.35,349],[-1.6,377],[.4,396]])add('crate',x,s)
+  for(const [x,s] of [[-1.7,138],[2.25,193],[1.9,237],[-2.9,252],[1.55,271],[-1.55,281],[-2.4,304],[1,369]])add('grill',x,s)
+  for(const [x,s] of [[-4.5,236],[4.6,262],[4.4,284],[-4.5,301]]){
+    add('fridge',x,s)
+    add('cold',x*.74,s-1.2,{radius:2.5})
+  }
+  for(const [x,s] of [[-3.85,220],[3.96,248],[-4.4,274],[4.2,303],[3.9,343]])add('fan',x,s)
+  for(const [x,s] of [[-1.1,95],[1.4,182],[-1.6,240],[2.65,289],[-2.7,350],[1.9,380]])add('arch',x,s)
+  return list.sort((a,b)=>a.s-b.s)
 }
-export class Game {
-  constructor(){
-    this.echoes=[]
-    this.rounds=0
-    this.reset()
-  }
-  reset(){
-    this.player=spawn()
-    this.frames=[this.player]
-    this.ovenAt=Infinity
+export const ending=life=>life<=0?'lost':life<=5?'snow':life<=25?'head':life>75?'perfect':'home'
+const collisions={
+  palm:[.31,.31,5],bench:[1.2,.37,1],crate:[.7,.65,1.15],grill:[.82,.62,1],
+  cart:[1.3,.8,2.65],fridge:[.75,.6,2.15],arch:[1.5,.38,2],fan:[.43,.36,1.44]
+}
+export class Adventure{
+  constructor(notify=()=>{}){
+    this.notify=notify
+    this.items=course()
+    this.t=0
+    this.s=0
+    this.x=0
+    this.y=0
+    this.life=100
+    this.temp=36
+    this.ice=0
+    this.sector=0
+    this.furthest=0
+    this.cool={}
+    this.dx=0
+    this.ds=1
     this.started=false
-    this.time=0
-    this.target=null
-    this.resolved=false
+    this.moving=false
+    this.result=null
+    this.jumped=-2
+    this.hit=-2
+    this.boost=0
+    this.sliding=0
+    this.chilled=0
+    this.freeze=null
+    this.shot=null
+    this.zone='Sol'
+    this.tipTime=0
+    this.quips=new Set()
+    this.updateTraffic()
   }
-  undo(){
-    this.echoes.pop()
-    this.reset()
+  get rolling(){return this.life<=25 && this.moving}
+  get speed(){return this.life<=5?6.75:this.life<=25?5.8:this.life<=50?4.3:this.life<=75?3.85:3.22}
+  get radius(){return this.life<=25?.25:this.life<=50?.33:.455}
+  say(message,sound='tap',hold=2.2){
+    this.tipTime=this.t+hold
+    this.notify(message,sound)
   }
-  get held(){return this.echoes.map(e=>e.pad)}
-  get coveredOven(){return this.echoes.some(e=>isFinite(e.ovenAt))}
-  stateAt(t=this.time){
-    const echoes=this.echoes.map(e=>poseAt(e.frames,t))
-    const active=new Set([...echoes,this.player].map(spotAt).filter(Boolean))
-    if(this.ovenAt<=t || this.echoes.some(e=>e.ovenAt<=t)) active.add('oven')
-    return {echoes,active}
-  }
-  get canSave(){
-    const id=spotAt(this.player)
-    return pads.includes(id) && !this.held.includes(id)
-  }
-  get canWin(){
-    return this.stateAt(DURATION).active.size===spots.length
-  }
-  step(dt, dx=0,dz=0){
-    if(this.resolved) return
-    if(dx || dz) this.target=null
-    if(this.target){
-      dx=this.target.x-this.player.x
-      dz=this.target.z-this.player.z
+  once(id,cond,msg){
+    if(cond && !this.quips.has(id)){
+      this.quips.add(id)
+      this.say(msg)
     }
-    const length=Math.hypot(dx,dz)
-    if(!this.started && !length) return
+  }
+  use(key){
+    const action=abilities[key]
+    if(this.result||!action||this.cool[key]>this.t)return false
+    let cost=action.cost
+    if(this.life<=25&&key==='dash')cost=0
+    if(this.life<=cost){this.say('¡Necesitás más nieve!','miss');return false}
     this.started=true
-    const distance=Math.min(dt,DURATION-this.time)*SPEED
-    const scale=length ? Math.min(this.target ? length : Infinity,distance)/length : 0
-    this.time=Math.min(this.time+dt,DURATION)
-    this.player={
-      t:this.time, angle:length ? Math.atan2(dx,dz) : this.player.angle,
-      x:Math.max(-5.6,Math.min(5.6,this.player.x+dx*scale)),
-      z:Math.max(-2.6,Math.min(3.35,this.player.z+dz*scale))
+    this.life-=cost
+    this.cool[key]=this.t+action.cd
+    if(key==='jump')this.jumped=this.t
+    if(key==='dash'){
+      this.boost=this.t+.38
+      this.dashDir=[this.dx,this.ds]
     }
-    if(this.target && distance>=length) this.target=null
-    if(spotAt(this.player)==='oven') this.ovenAt=Math.min(this.time,this.ovenAt)
-    this.frames.push(this.player)
+    if(key==='slide')this.sliding=this.t+3.1
+    if(key==='freeze'){
+      this.freeze={x:this.x,s:this.s,until:this.t+8}
+      this.say('¡Una sombrita de hielo!','enter')
+    }
+    if(key==='ball'){
+      const target=this.items.find(o=>o.kind==='grill'&&!o.off&&o.s>=this.s-1&&o.s<=this.s+15&&Math.abs(o.x-this.x)<5)
+      const dx=(target?.x??this.x)-this.x, ds=(target?.s??this.s+15)-this.s
+      const scale=23/(Math.hypot(dx,ds)||1)
+      this.shot={x:this.x,s:this.s,dx:dx*scale,ds:ds*scale,until:this.t+.78}
+    }
+    if(key!=='freeze')this.notify('','tap')
+    return true
   }
-  finish(){
-    if(this.resolved) return this.result
-    this.time=DURATION
-    this.rounds++
-    this.resolved=true
-    if(this.canWin) return this.result='win'
-    if(!this.canSave) return this.result='retry'
-    const pad=spotAt(this.player)
-    this.echoes.push({pad, frames:this.frames, ovenAt:this.ovenAt})
-    return this.result='saved'
+  updateTraffic(){
+    for(const o of this.items)if(o.dir)o.x=o.dir*((this.t*o.speed+o.phase)%22-11)
+  }
+  move(axis,delta){
+    if(delta===0)return
+    const cur=this[axis]
+    this[axis]=axis==='x'?clamp(cur+delta,-5.4,5.4):clamp(cur+delta,0,LENGTH)
+    for(const o of this.items){
+      const shape=collisions[o.kind]
+      if(!shape||Math.abs(o.s-this.s)>2.1)continue
+      const [w,d,h]=shape, r=this.radius
+      const ax=Math.abs(o.x-this.x), az=Math.abs(o.s-this.s)
+      if(ax>=w+r||az>=d+r||this.y>=h)continue
+      if(o.kind==='arch'&&this.life<=50&&ax<.91-r&&this.y===0)continue
+      if(o.kind==='crate'&&this.life>50){
+        const push=delta*1.15
+        const x=o.x+(axis==='x'?push:0), s=o.s+(axis==='s'?push:0)
+        if(Math.abs(x)<5.44&&!this.items.some(t=>t!==o&&collisions[t.kind]&&Math.abs(t.x-x)<collisions[t.kind][0]+w&&Math.abs(t.s-s)<collisions[t.kind][1]+d)){
+          o[axis]+=push
+          continue
+        }
+      }
+      // Always allow movement away from a surface after a jump or size change.
+      if(Math.abs(cur-o[axis])>=Math.abs(this[axis]-o[axis])){
+        this[axis]=cur
+        if(this.tipTime<this.t){
+          this.say(o.kind==='arch'?'Con 50 % de nieve o menos cabés por debajo.':'¡Saltá o rodeá el obstáculo!','tap',1.7)
+        }
+        break
+      }
+    }
+  }
+  step(dt,xInput=0,sInput=0){
+    if(this.result)return
+    const len=Math.hypot(xInput,sInput)
+    if(len)this.started=true
+    if(!this.started)return
+    this.t+=dt
+    const t=this.t
+    this.updateTraffic()
+    const jump=(t-this.jumped)/.77
+    this.y=Math.max(0,6.27*jump*(1-jump))
+    const sprint=t<this.boost, sliding=t<this.sliding
+    let x=xInput/Math.max(1,len),s=sInput/Math.max(1,len)
+    if(sprint)[x,s]=this.dashDir
+    if(x||s){this.dx=x;this.ds=s}
+    this.moving=!!(x||s)
+    const distance=dt*(sprint?15:this.speed*(sliding?1.73:1))
+    this.move('x',x*distance)
+    this.move('s',s*distance)
+    if(this.shot){
+      this.shot.x+=this.shot.dx*dt
+      this.shot.s+=this.shot.ds*dt
+      if(t>this.shot.until)this.shot=null
+    }
+    if(this.freeze?.until<t)this.freeze=null
+    let zone=this.s>=105&&this.s<210?'Asfalto':'Sol'
+    let hot=false,cold=this.chilled>t,shaded=false,fan=false
+    for(const o of this.items){
+      if(o.taken||Math.abs(o.s-this.s)>20)continue
+      const dx=Math.abs(o.x-this.x),ds=Math.abs(o.s-this.s)
+      const d=Math.hypot(dx,ds)
+      if(o.kind==='grill'&&!o.off){
+        if(this.shot&&Math.hypot(this.shot.x-o.x,this.shot.s-o.s)<1.05){
+          o.off=true
+          this.shot=null
+          this.say('¡Parrilla apagada!','enter')
+        }else if(d<2.88)hot=true
+      }
+      if(o.kind==='shade'&&d<o.radius)shaded=true
+      if(o.kind==='cold'&&d<o.radius)cold=true
+      if(o.kind==='fan'&&d<3.3)fan=true
+      if(o.kind==='ice'&&d<1.19){
+        o.taken=true
+        this.ice++
+        this.life=Math.min(100,this.life+16)
+        this.chilled=t+1.8
+        this.say('¡Hielito!  +16 % de nieve','enter',1.3)
+      }
+      if(o.kind==='somo'&&d<1.17){
+        o.taken=true
+        this.chilled=t+6
+        this.say('¡Somó heladito!  6 s de frescura','enter')
+      }
+      if(o.dir&&t-this.hit>1.65&&dx<(o.kind==='micro'?2.2:1.04)+this.radius&&ds<(o.kind==='micro'?.97:.41)+this.radius&&this.y<1.46){
+        this.hit=t
+        this.life-=o.kind==='micro'?14:9
+        this.say(o.kind==='micro'?'¡Parada, puej!  −14 %':'¡Cuidado con la moto!  −9 %','miss')
+      }
+    }
+    if(this.freeze&&Math.hypot(this.freeze.x-this.x,this.freeze.s-this.s)<=5.2)cold=true
+    if(shaded)zone='Sombra'
+    if(hot)zone='Parrilla'
+    if(fan)zone='Ventilador'
+    if(cold)zone='Helado'
+    this.zone=zone
+    const temp={Sol:36,Asfalto:38,Sombra:27,Parrilla:38,Ventilador:24,Helado:20}[zone]
+    this.temp+=(temp-this.temp)*Math.min(1,dt*4)
+    const melt={Sol:1.3,Asfalto:1.92,Sombra:.1,Parrilla:6,Ventilador:0,Helado:0}[zone]
+    this.life=clamp(this.life-melt*dt*(this.life<=25?1.25:1),0,100)
+    this.sector=Math.min(3,Math.floor(this.s/105))
+    if(this.sector>this.furthest){
+      this.furthest=this.sector
+      this.say(['','¡El asfalto quema! Mirá a ambos lados.','Buscá las heladeras o apagá las parrillas con F.','¡Ya se ven las luces de Sofía!'][this.sector],'enter',3)
+    }
+    if(t>this.tipTime){
+      this.once('tree',this.s>2,'¡Una sombrita, por favor!')
+      this.once('heat',hot,'¡Puej, prendan el aire!')
+      this.once('small',this.life<=50,'¡Ahora cabés bajo las barreras!')
+      this.once('head',this.life<=25,'¡A rodar! Tu impulso ahora es gratis.')
+      this.once('nose',this.life<=9,'¡Mi nariz, camba!')
+    }
+    if(!this.life)this.result='lost'
+    else if(this.s>=LENGTH)this.result=ending(this.life)
   }
 }

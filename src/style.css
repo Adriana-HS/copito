@@ -33,7 +33,7 @@ h1,h2,strong{font-family:var(--display);font-weight:400}
 h1{position:relative;display:inline-block;font-size:12.6em;line-height:1;letter-spacing:-.045em;transform:rotate(-5deg);margin-bottom:.15em;color:#fff;filter:drop-shadow(0 .044em 0 #234885) drop-shadow(0 .035em 0 #081c4e) drop-shadow(0 .055em .03em #050c29aa)}
 h1 span{display:block;padding:0 .07em .08em;background:linear-gradient(white 46%,#c9f3ff 94%);color:transparent;background-clip:text;-webkit-text-stroke:.012em #fff;filter:drop-shadow(0 .04em 0 #60b1db)}
 h1 b{position:absolute;color:#ffda5b;font:400 .21em var(--display);top:12%;right:2%;text-shadow:0 0 .4em #ffb62096}
-h1 b:last-child{font-size:.135em;top:22%;right:10%}
+h1 b:last-child{font-size:.135em;top:6%;right:10%}
 .title h2{font-size:2.56em;color:#ffdb6a;line-height:1.15;text-shadow:0 .09em #8f481e,0 .17em .3em #061133;transform:rotate(-4deg);margin-top:-.42em}
 .choices{display:grid;justify-items:center;gap:1.65em;margin-top:4em}
 .primary{font-family:var(--display);font-weight:400;color:#56270e;background:linear-gradient(#ffe376,#ffb42b);border:.12em solid #fff2a9;box-shadow:0 .17em 0 #d76917,0 .25em 0 #712d16,0 .34em .5em #040b2666,inset 0 .09em 0 #fffffb61;border-radius:2em;padding:.4em 1.45em}
@@ -54,37 +54,6 @@ dialog::backdrop{background:#010928aa;backdrop-filter:blur(6px)}
 #actions{display:grid;gap:16px;justify-items:center}
 #actions .primary{font-size:24px;min-width:9em}
 #actions button:not(.primary){font-size:16px;color:#d3ecff;padding:.2em .8em}
-#world{background:radial-gradient(#195587,#050e2d 82%);touch-action:none}
-canvas{display:block}
-#tags,header{pointer-events:none}
-.tag{pointer-events:auto;position:absolute;border-radius:30px;background:#112753f5;border:2px solid #ffc958;box-shadow:0 3px 6px #1a103870;font-size:clamp(12px,min(1.23vw,2.2vh),22px);line-height:1.1;font-weight:900;padding:.37em .75em;transform:translate(-50%,0);gap:.38em;white-space:nowrap}
-.tag svg{color:#ffdb75}
-.tag:hover{transform:translate(-50%,-2px)}
-.tag.on{background:#095850;border-color:#7fffd7}
-.tag.on svg{color:#7fffd7}
-.tag.booked:not(.on){border-color:#99cfff;background:#244e8b}
-header,.round,.time,footer{display:flex;align-items:center}
-header{position:fixed;left:var(--pad);top:0;right:var(--pad);height:11vh;font-size:clamp(16px,min(1.85vw,3.5vh),34px);text-shadow:0 2px 4px #071132}
-.round{gap:.7em;font-family:var(--display)}
-#echoes{display:flex;gap:6px}
-#echoes span{width:.69em;aspect-ratio:1;border-radius:50%;border:2px solid #a4dafe82}
-#echoes .filled{background:#68f6fa;box-shadow:0 0 9px #9afcff}
-.time{position:absolute;left:50%;transform:translateX(-50%);gap:.3em;justify-content:center}
-.time strong{font-size:1.65em;min-width:1em;text-align:center}
-.time svg{color:#7fe4ff}
-.time small{font-size:.85em}
-.bar{overflow:hidden;background:#000b2988;border:1px solid var(--edge);height:13px;width:12vw;border-radius:10px;margin-left:.25em}
-.bar div{background:linear-gradient(90deg,#00b6d6,#a4ffff);height:100%;transform-origin:left}
-.urgent{color:#ff997f}
-.urgent .bar div{background:#ff7648}
-#game:not([hidden])+nav{top:5.5vh;transform:translateY(-50%)}
-footer{position:fixed;bottom:0;left:var(--pad);right:var(--pad);height:12vh;gap:2vw;justify-content:space-between}
-#hint{font-size:clamp(14px,min(1.5vw,2.55vh),28px);line-height:1.2;text-align:center;text-wrap:balance;flex:1;text-shadow:0 2px 4px #061431}
-#save{font-size:clamp(17px,min(1.7vw,3vh),30px);padding:.48em .95em;flex-shrink:0}
-kbd{border-radius:6px;background:#8f450f22;padding:.22em .45em;font:900 .6em Nunito}
-#flash{display:flex;align-items:center;justify-content:center;flex-direction:column;color:white;font:400 clamp(26px,4vw,64px) var(--display);text-align:center;background:radial-gradient(#26498eee,#0015439c);text-shadow:0 4px #132d64;animation:rewind 1.35s both}
-#flash svg{font-size:1.4em;color:#86faff}
-@keyframes rewind{0%,100%{opacity:0}12%,85%{opacity:1}}
 @media(max-aspect-ratio:1/1){
   #home{background:linear-gradient(0deg,#030f32 6%,#06143fed 27%,transparent 55%),url(/copito.webp) 92% 0/auto 63% no-repeat,#030f32}
   .title{top:auto;left:50%;bottom:7%;width:100%;transform:translateX(-50%);font-size:min(1.83vw,.99vh)}
@@ -116,3 +85,4 @@ kbd{border-radius:6px;background:#8f450f22;padding:.22em .45em;font:900 .6em Nun
   #badge{display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+

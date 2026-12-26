@@ -1,4 +1,9 @@
 const icons={
+  dash:'M2 8h6M2 12h4M2 16h6M14 2 6 14h6l-2 8 12-13h-8z',
+  slide:'M2 19h20M4 15l5-5 4 4 7-6M15 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0M18 14l3-3',
+  jump:'M12 19V4M5 11l7-7 7 7M3 21h18',
+  ball:'M21 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M14 6q-3 0-3 3M3 14l-1 2M6 17l-3 4M10 19l-1 2',
+  freeze:'M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M3 11l4-2-1-4M18 19l-1-4 4-2M3 13l4 2-1 4M18 5l-1 4 4 2',
   pin:'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
   play:'M6 4Q6 2 8 3L21 11Q22.5 12 21 13L8 21Q6 22 6 20Z',
   help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2.3Q12 12.5 12 14M12 17h.01',
@@ -44,8 +49,9 @@ export function sfx(type){
 }
 $('#sound').onclick=()=>{
   audible=!audible
+  $('#theme').muted=!audible
   $('#sound').innerHTML=icon(audible?'sound':'mute')
-  $('#sound').setAttribute('aria-label',audible?'Silenciar efectos':'Activar efectos')
+  $('#sound').setAttribute('aria-label',audible?'Silenciar sonido':'Activar sonido')
   sfx('tap')
 }
 $('#expand').hidden=!document.fullscreenEnabled
