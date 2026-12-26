@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es-BO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08163b">
+  <title>Copito · 15 segundos para Navidad</title>
+  <link rel="icon" href="./snow.svg">
+  <link rel="preload" href="./copito.webp" as="image">
+</head>
+<body>
+  <main id="home">
+    <div id="motes"></div>
+    <div class="location"><i data-icon="pin"></i> Santa Cruz de la Sierra <span>·</span> 35 °C</div>
+    <div class="title">
+      <h1 aria-label="Copito"><span>Copito</span><b>✦</b><b>✦</b></h1>
+      <h2>15 segundos para Navidad</h2>
+      <div class="choices">
+        <button id="start" class="primary"><i data-icon="play"></i>Jugar</button>
+        <button id="guide" class="secondary"><i data-icon="help"></i>Cómo jugar</button>
+      </div>
+    </div>
+    <div id="record" hidden></div>
+  </main>
+  <section id="game" hidden aria-label="Sala de Nochebuena">
+    <div id="world"></div>
+    <div id="tags"></div>
+    <header>
+      <div class="round"><span id="turn"></span><div id="echoes"></div></div>
+      <div class="time"><i data-icon="timer"></i><strong id="time">15</strong><small>s</small><div class="bar"><div></div></div></div>
+    </header>
+    <footer>
+      <button class="circle" id="undo" title="Deshacer última copia (Z)" aria-label="Deshacer última copia"><i data-icon="undo"></i></button>
+      <div id="hint" aria-live="polite"></div>
+      <button id="save" class="primary"><span></span><kbd>Espacio</kbd></button>
+    </footer>
+    <div id="flash" hidden><i data-icon="rewind"></i><span></span></div>
+  </section>
+  <nav>
+    <button class="circle" id="sound" title="Sonido" aria-label="Silenciar efectos"><i data-icon="sound"></i></button>
+    <button class="circle" id="expand" title="Pantalla completa" aria-label="Pantalla completa"><i data-icon="expand"></i></button>
+    <button class="circle" id="pause" title="Pausa (Esc)" aria-label="Pausa" hidden><i data-icon="pause"></i></button>
+  </nav>
+  <dialog id="modal" aria-labelledby="heading">
+    <div id="panel">
+      <div id="badge"></div><h2 id="heading"></h2>
+      <div id="copy"></div>
+      <div id="actions"></div>
+    </div>
+  </dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
