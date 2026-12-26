@@ -1,6 +1,19 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Adventure,course,ending,LENGTH} from '../src/game.js'
+import {demoStep} from '../src/demo.js'
+
+test('se puede llegar a Sofía por los cuatro sectores con los controles normales en dos a cuatro minutos',()=>{
+  const g=new Adventure()
+  let lowest=100
+  while(!g.result&&g.t<240){demoStep(g);lowest=Math.min(lowest,g.life)}
+  assert.equal(g.result,'perfect')
+  assert.equal(g.s,LENGTH)
+  assert.ok(g.t>=120&&g.t<=240)
+  assert.equal(g.furthest,3)
+  assert.ok(g.items.some(o=>o.kind==='grill'&&o.off))
+  assert.ok(g.splash&&g.impact&&lowest<50)
+})
 
 function run(g,n,x=0,s=0){for(let i=0;i<n;i++)g.step(1/60,x,s)}
 function scene(...items){const g=new Adventure();g.items=items;return g}
@@ -63,6 +76,29 @@ test('un micro produce un solo daño durante la inmunidad',()=>{
   const g=scene({kind:'micro',dir:1,phase:11,speed:1,s:0})
   g.started=true;run(g,30)
   assert.ok(g.life>84&&g.life<86)
+  assert.equal(g.impact.kind,'micro')
+  assert.equal(g.impact.dir,1)
+  assert.equal(g.items[0].brake,g.hit)
+  assert.deepEqual(new Set(course().filter(o=>o.kind==='micro').map(o=>o.line)),new Set([72,79]))
+})
+test('el bache frena una vez al entrar, se salta y no cobra nieve extra',()=>{
+  const hole={kind:'hole',x:0,s:1.24}
+  const a=scene({...hole}),b=scene({...hole})
+  b.use('jump')
+  run(a,38,0,1);run(b,38,0,1)
+  assert.ok(a.splash)
+  assert.equal(b.splash,null)
+  assert.ok(a.s<b.s)
+  assert.equal(a.life,b.life)
+  const first=a.splash.t
+  run(a,30,0,0)
+  assert.equal(a.splash.t,first)
+})
+test('un hielito no acorta los seis segundos de frescura del somó',()=>{
+  const g=scene({kind:'somo',x:0,s:0},{kind:'ice',x:0,s:2})
+  run(g,240,0,1)
+  assert.equal(g.ice,1)
+  assert.equal(g.zone,'Helado')
 })
 test('derrota y los cuatro finales dependen de la nieve',()=>{
   for(const [life,result] of [[0,'lost'],[4,'snow'],[22,'head'],[60,'home'],[90,'perfect']]){

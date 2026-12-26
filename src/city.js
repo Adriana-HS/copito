@@ -305,7 +305,6 @@ function house(p,i,festive=false,finale=false){
     gift(p,-1.691,1.489,aqua,.477)
     if(finale){
       for(const a of sides){
-        fir(p,a*4.29,2.364,3.726)
         string(p,a*2.55,h+1.246,-2.41,4.86,12,.043)
         for(let j=0;j<7;j++)jewel(p,pick(lights,j),a*1.118,.526+j*.361,.538,.122)
       }
@@ -318,7 +317,7 @@ function house(p,i,festive=false,finale=false){
 }
 
 // A building's local +Z faces the road. World -Z is travel direction.
-export function city(parent){
+export function city(parent,includeCathedral=true){
   const blocks=new Map()
   function blockAt(s){
     const id=Math.floor(s/24)
@@ -331,7 +330,7 @@ export function city(parent){
     g.rotation.y=side*(turn-PI/2)
     return g
   }
-  cathedral(slot(-1,18,9.16,.342))
+  if(includeCathedral)cathedral(slot(-1,18,9.16,.342))
   for(const a of sides){
     for(let i=-1;i<13;i++){
       const s=i*8+4+(a>0?2:0)

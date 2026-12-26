@@ -21,7 +21,22 @@
       </div>
     </div>
     <div id="record" hidden></div>
+    <button id="collection"><i data-icon="cube"></i>Figuras 3D</button>
+    <button id="demo"><i data-icon="play"></i>Ver demo</button>
   </main>
+  <section id="museum" hidden>
+    <div id="shelf">
+      <div class="caption">Taller de Copito · Tripo Studio</div>
+      <div id="viewer"></div>
+      <div id="museumNav">
+        <button id="prev" class="circle" aria-label="Figura anterior">‹</button>
+        <div><div id="counter"></div><h2 id="modelName"></h2></div>
+        <button id="next" class="circle" aria-label="Figura siguiente">›</button>
+      </div>
+      <p id="story"></p>
+      <button class="secondary" id="leave">Volver al inicio</button>
+    </div>
+  </section>
   <section id="letter" hidden>
     <article>
       <img src="./ruta.webp" alt="Dibujo de Sofía. Una ruta entre la Catedral, un micro verde y blanco, el mercado y su casa.">
@@ -49,6 +64,7 @@
       </div>
       <div id="toast" role="status"></div>
       <div id="controls"></div>
+      <button id="stopDemo" class="secondary" hidden>Salir de la demo · ×4</button>
       <div id="stick" aria-label="Arrastrá para moverte"><span></span></div>
       <div id="warn" hidden></div>
     </div>

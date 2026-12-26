@@ -11,6 +11,8 @@ blockquote span{color:#b52e3a;display:block;text-align:right;margin:.48em 0;font
 .paper p{font-size:clamp(13px,min(1.57vw,2.29vh),20px);line-height:1.43}
 #go{margin-top:1.2em;font-size:clamp(17px,min(2vw,3.1vh),30px)}
 #back{font-size:clamp(13px,1.7vh,17px)}
+#letter{overflow-x:hidden}
+#letter::before{inset:0}
 #world{background:#95ddf8}
 #game,#hud,#world,#stick,canvas{touch-action:none}
 #game:not([hidden])~nav{top:calc(var(--pad)*.72);gap:9px}
@@ -49,7 +51,8 @@ blockquote span{color:#b52e3a;display:block;text-align:right;margin:.48em 0;font
 #controls small{color:#ffde77;font-size:.85em}
 #stick{display:none;position:absolute;border:3px solid #fff9;box-shadow:0 3px 8px #15244f55,inset 0 2px #0f244633;border-radius:50%;width:108px;height:108px;left:5%;bottom:6%;background:#153a676e;pointer-events:auto;place-items:center}
 #stick span{width:46%;height:46%;border:2px solid #fff;border-radius:50%;background:#77d7ecab}
-#game:has(#hud[hidden])~nav{display:none}
+#game:not([hidden]):has(#hud[hidden])~nav{display:none}
+#home:not([hidden])~nav .circle{background:#08234bea}
 @media(pointer:coarse),(max-width:900px){
   #stick{display:grid}
   #controls{left:auto;right:3vw;transform:none;gap:6px}

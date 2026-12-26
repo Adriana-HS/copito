@@ -1,4 +1,5 @@
 const icons={
+  cube:'M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10M8 5l9 5',
   dash:'M2 8h6M2 12h4M2 16h6M14 2 6 14h6l-2 8 12-13h-8z',
   slide:'M2 19h20M4 15l5-5 4 4 7-6M15 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0M18 14l3-3',
   jump:'M12 19V4M5 11l7-7 7 7M3 21h18',
@@ -32,6 +33,24 @@ export function sfx(type){
   if(!audible || !window.AudioContext) return
   ctx??=new AudioContext()
   if(ctx.state==='suspended')ctx.resume()
+  if(type==='horn'||type==='splash'){
+    const horn=type==='horn'
+    const emit=(f,d,offset)=>{
+      const now=ctx.currentTime+offset, osc=ctx.createOscillator(),vol=ctx.createGain()
+      osc.type=horn?'sawtooth':'sine'
+      osc.frequency.setValueAtTime(f,now)
+      osc.frequency.exponentialRampToValueAtTime(f*(horn?.83:3),now+d)
+      vol.gain.setValueAtTime(.001,now)
+      vol.gain.exponentialRampToValueAtTime(horn?.024:.036,now+.013)
+      vol.gain.exponentialRampToValueAtTime(.001,now+d)
+      osc.connect(vol).connect(ctx.destination)
+      osc.start(now)
+      osc.stop(now+d)
+    }
+    if(horn)for(const f of [305,385]){emit(f,.135,0);emit(f,.28,.145)}
+    else for(let i=0;i<8;i++)emit(130+(i*71)%340,.12,i*.028)
+    return
+  }
   const [start,end,duration,wave]={
     tap:[480,870,.095], enter:[720,1440,.23], tick:[380,280,.06],
     reverse:[1330,85,.78,'triangle'], win:[620,1860,.75], miss:[320,160,.35]

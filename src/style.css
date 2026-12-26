@@ -14,7 +14,7 @@ button:disabled{opacity:.4;pointer-events:none}
 i{display:inline-flex}
 svg{height:1.18em;width:1.18em;flex-shrink:0}
 #home,#game,#world,#tags,#motes,#flash{position:fixed;inset:0}
-#home{background:#041440 url(/copito.webp) 56% center / cover no-repeat;isolation:isolate}
+#home{background:linear-gradient(90deg,#002b394a 22%,transparent 49%),#041440 url(/copito.webp) 56% center / cover no-repeat;isolation:isolate}
 #motes{pointer-events:none;z-index:-1}
 #motes em{position:absolute;background:#fff6bb;box-shadow:0 0 8px 2px #ffb54688;width:4px;height:4px;border-radius:50%;animation:float 6s infinite ease-in-out}
 @keyframes float{0%,100%{opacity:0;transform:translateY(14px)}50%{opacity:.85;transform:translateY(-14px)}}
@@ -55,7 +55,7 @@ dialog::backdrop{background:#010928aa;backdrop-filter:blur(6px)}
 #actions .primary{font-size:24px;min-width:9em}
 #actions button:not(.primary){font-size:16px;color:#d3ecff;padding:.2em .8em}
 @media(max-aspect-ratio:1/1){
-  #home{background:linear-gradient(0deg,#030f32 6%,#06143fed 27%,transparent 55%),url(/copito.webp) 92% 0/auto 63% no-repeat,#030f32}
+  #home{background:linear-gradient(0deg,#030f32 35%,#06143f70 47%,transparent 56%,transparent 88%,#05183d88),url(/copito.webp) 92% 0/auto 67% no-repeat,#030f32}
   .title{top:auto;left:50%;bottom:7%;width:100%;transform:translateX(-50%);font-size:min(1.83vw,.99vh)}
   .choices{margin-top:3.6em;gap:2.6em}
   #start{font-size:3.5em}

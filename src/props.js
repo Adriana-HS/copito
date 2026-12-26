@@ -1,8 +1,6 @@
-import * as T from 'three'
+import { group, ball, box, tube, ring, batch } from './toys.js'
 
-import { group, ball, box, tube, ring, star, batch } from './toys.js'
-
-const gold = 0xffba27, ivory = 0xffebc0, brown = 0x56251c
+const gold = 0xffba27, ivory = 0xffebc0
 const red = 0xcd192b, teal = 0x049ca4, jade = 0x065367
 
 export function ventilador(root) {

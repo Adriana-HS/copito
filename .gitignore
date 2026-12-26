@@ -7,3 +7,5 @@ tripo-out/
 .local/
 playwright-report/
 test-results/
+entrega/
+.vercel/

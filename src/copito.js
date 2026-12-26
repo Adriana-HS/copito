@@ -5,47 +5,42 @@ const snow = 0xf5fbff, cream = 0xffefd4, ink = 0x27182d, red = 0xe51e39
 const { clamp, smoothstep } = T.MathUtils
 const tau = Math.PI * 2
 
-// The cuff is a ribbed ring, with grooves in the silhouette as well as the color.
-function knitCuff(parent) {
-  const mesh = new T.TorusGeometry(.445, .068, 8, 120)
-  const { position } = mesh.attributes
-  const colors = new Float32Array(position.count * 3)
-  const yarn = new T.Color()
-  for (let i = 0; i < position.count; i++) {
-    const x = position.getX(i), y = position.getY(i)
-    const groove = Math.cos(Math.atan2(y, x) * 30)
-    position.setXYZ(i, x * (1 + .012 * groove), y * (1 + .012 * groove), position.getZ(i) * 1.22)
-    yarn.set(0x08bac4).multiplyScalar(.83 + .17 * groove).toArray(colors, i * 3)
+// A coiled palm crown, a broad upturned brim and the green-white ribbon.
+function sombrero(parent) {
+  const cap=group(parent)
+  const weave=document.createElement('canvas')
+  weave.width=512;weave.height=256
+  const pen=weave.getContext('2d')
+  pen.fillStyle='#ba8749'
+  pen.fillRect(0,0,512,256)
+  for(let j=0;j<32;j++)for(let i=-1;i<=64;i++){
+    pen.strokeStyle=['#ffe392','#ffedb0','#f6d079','#ffe998'][(i+3*j+4)%4]
+    pen.lineWidth=5.8
+    pen.beginPath()
+    pen.moveTo(i*8+(j%2?4:0),j*8)
+    pen.lineTo(i*8+(j%2?0:4),j*8+8)
+    pen.stroke()
   }
-  mesh.setAttribute('color', new T.BufferAttribute(colors, 3))
-  mesh.computeVertexNormals()
-  part(parent, mesh, new T.MeshStandardMaterial({ vertexColors: true }), 0, .225, 0).rotation.x = Math.PI / 2
-}
-
-function beanie(parent) {
-  const cap = group(parent)
-  ball(cap, 0x0294a8, 0, .245, 0, .487, .333, .484)
-  knitCuff(cap)
-  // Stitch a six-pointed snowflake on the back so Copito reads from behind too.
-  const patch = group(cap, 0, .39, -.438)
-  patch.rotation.x = .58
-  for (let k = 0; k < 6; k++) {
-    const needle = group(patch)
-    needle.rotation.z = k * Math.PI / 3
-    box(needle, cream, 0, .06, 0, .023, .122, .02)
-    for (const side of [-1, 1]) {
-      box(needle, cream, side * .024, .093, 0, .016, .056, .02).rotation.z = -side * .9
-    }
+  const tex=new T.CanvasTexture(weave)
+  tex.colorSpace=T.SRGBColorSpace
+  tex.wrapS=tex.wrapT=T.RepeatWrapping
+  tex.repeat.set(2,1)
+  tex.anisotropy=4
+  const straw=new T.MeshStandardMaterial({map:tex,roughness:.9,side:T.DoubleSide})
+  const profile=[[0,.575],[.086,.596],[.23,.574],[.33,.54],[.39,.48],[.415,.396],[.426,.243],[.51,.253],[.62,.263],[.72,.293],[.789,.328],[.822,.361],[.827,.325],[.781,.285],[.661,.231],[.486,.208],[.39,.203],[.35,.262],[.28,.452],[0,.531]]
+  part(cap,new T.LatheGeometry(profile.map(([r,h])=>new T.Vector2(r,h)),64),straw,0,0,0)
+  for(const [r,y,tint,width] of [[.822,.347,0x368448,.018],[.42,.262,cream,.021],[.418,.346,0x007848,.013]]){
+    ring(cap,tint,0,y,0,r,width).rotation.x=Math.PI/2
   }
-  batch(patch)
-  const pom = group(cap, .113, .596, -.048)
-  ball(pom, snow, 0, 0, 0, .153)
-  for (let i = 0; i < 10; i++) {
-    const angle = i * tau / 10
-    ball(pom, snow, .101 * Math.sin(angle), .04 * Math.cos(3 * angle), .101 * Math.cos(angle), .059)
+  tube(cap,cream,0,.281,0,.431,.071,.433,52)
+  tube(cap,0x00834c,0,.344,0,.425,.069,.432,52)
+  for(let i=0;i<12;i++){
+    const a=i*tau/12
+    const stitch=ball(cap,0xda9a3f,Math.sin(a)*.091,.598,Math.cos(a)*.091,.023,.014,.044)
+    stitch.rotation.y=a+.95
   }
-  batch(pom)
-  return { cap, pom }
+  cap.rotation.x=-.075
+  return cap
 }
 
 function face(parent) {
@@ -81,7 +76,7 @@ function face(parent) {
   ring(nose, 0xd84d07, 0, 0, .083, .057, .005)
   ring(nose, 0xd84d07, 0, 0, .157, .039, .004)
   batch(nose)
-  const { cap, pom } = beanie(head)
+  const cap = sombrero(head)
   const bead = ball(head, 0x46c8ff, .336, .128, .305, .043, .066, .037)
   function emote(temp, life, t, speed) {
     const panic = Math.max(smoothstep(temp, 24, 38), 1 - smoothstep(life, 5, 25))
@@ -99,7 +94,6 @@ function face(parent) {
     bead.position.y = .15 - ((t * .93) % 1) * .28
     bead.scale.y = .07 + .02 * Math.cos(t * 8)
     cap.rotation.z = -.067 + .035 * Math.sin(t * speed)
-    pom.position.x = .091 + .054 * Math.sin(t * speed - .5)
     nose.rotation.x = panic * .22
   }
   return { head, cap, nose, emote }
@@ -163,7 +157,7 @@ export function makeCopito(parent) {
   remains.add(fallenHat)
   fallenHat.scale.setScalar(.79)
   fallenHat.rotation.set(-.23, 0, .29)
-  fallenHat.position.set(-.35, .078, -.21)
+  fallenHat.position.set(-.47, -.089, -.25)
   const carrot = nose.clone()
   remains.add(carrot)
   carrot.rotation.set(0, .86, 0)
@@ -219,7 +213,7 @@ export function makeCopito(parent) {
     remains.visible = !!lost
     puppet.visible = !lost
     if (lost) {
-      fallenHat.position.y = .077 + Math.sin(t * 3) * .018
+      fallenHat.position.y = -.089 + Math.sin(t * 3) * .018
       for (const eye of eyes) eye.scale.z = Math.abs(Math.sin(t * 2)) < .09 ? .026 : .091
     }
   }
