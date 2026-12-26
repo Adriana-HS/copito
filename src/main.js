@@ -150,7 +150,16 @@ const buttons=Object.entries(abilities).map(([id,a])=>{
   button.innerHTML=icon(id)+'<span>'+a.name+'</span><small></small><kbd>'+a.key+'</kbd>'
   button.title={dash:'Avanzá de golpe',ball:'Apagá una parrilla delante tuyo',slide:'Acelerá durante 3 segundos',freeze:'Creá una zona fría por 8 segundos',jump:'Saltá bancos y cajones'}[id]
   button.setAttribute('aria-label',a.name+' · '+button.title)
-  button.onclick=()=>{if(mode==='play')game.use(id)}
+  // A second finger does not generate a primary click while steering.
+  button.onpointerdown=e=>{
+    if(e.pointerType==='mouse'||button.disabled||mode!=='play'||demo)return
+    e.preventDefault()
+    game.use(id)
+  }
+  button.onclick=e=>{
+    if(e.pointerType==='touch'||e.pointerType==='pen')return
+    if(mode==='play'&&!demo)game.use(id)
+  }
   $('#controls').append(button)
   return {button,id,a}
 })
@@ -221,7 +230,9 @@ for(const area of [joystick,$('#world')]){
     drag(e)
   }
   area.onpointermove=drag
-  area.onlostpointercapture=e=>{if(e.pointerId===touch?.id)resetInput()}
+  area.onlostpointercapture=e=>{
+    if(e.target===area&&e.pointerId===touch?.id)resetInput()
+  }
 }
 const down=(a,b)=>Number(keys.has(a)||keys.has(b))
 function frame(now){

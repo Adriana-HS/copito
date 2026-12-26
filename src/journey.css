@@ -14,7 +14,8 @@ blockquote span{color:#b52e3a;display:block;text-align:right;margin:.48em 0;font
 #letter{overflow-x:hidden}
 #letter::before{inset:0}
 #world{background:#95ddf8}
-#game,#hud,#world,#stick,canvas{touch-action:none}
+#game,#hud,#world,#stick,#controls,#controls button,canvas{touch-action:none;-webkit-touch-callout:none}
+#controls button>*,#stick span{pointer-events:none}
 #game:not([hidden])~nav{top:calc(var(--pad)*.72);gap:9px}
 #game:not([hidden])~nav .circle{background:#112d53ef;border:2px solid #caedffbd}
 #game::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 80px 90px -65px #10143890,inset 0 -100px 100px -80px #070d32ad;z-index:1}
