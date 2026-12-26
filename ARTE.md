@@ -1,38 +1,30 @@
-# Dirección de arte para Karen · Copito
+# Santa Cruz en miniatura · Karen
 
-Tu primera tarea es preparar la utilería en Tripo Studio con tu cuenta si disponés de créditos. El juego ya incluye versiones hechas en código. Si alguna pieza queda peor que la original, dejala fuera. El saldo de la API de Adriana se consulta por separado.
+![Referencia de color y materiales](public/copito.webp)
 
-## Cómo entregar
+El tejido turquesa del gorro, la bufanda grana y las luces doradas se repiten en las franjas de los puestos. Los objetos son juguetes artesanales grandes con bordes suaves y silueta legible desde arriba. La tarde naranja se vuelve azul al acercarnos a la casa. Reservá el celeste intenso para lo que enfría a Copito.
 
-1. En tu clon de copito, usá `git switch demo`, `git fetch origin` y `git merge origin/main`. Creá la carpeta `public/models` si todavía no existe.
-2. Generá **cada objeto por separado**, con el mismo aspecto de juguete que la [portada](public/copito.webp). Seleccioná low poly P1 si está disponible, color y texturas normales. Sin rig, base, suelo, texto ni animaciones. Verificá el precio que muestra tu cuenta antes de cada generación. No necesitás comprar nada.
-3. Exportá **GLB** con texturas embebidas, sin compresión Draco, un objeto por archivo. Usá los nombres de abajo en minúscula y sin acentos. Frente hacia +Z, arriba +Y. El juego ajusta la escala y apoya cada figura en el piso.
-4. Priorizá al perrito. Apenas lo tengas, subilo para probarlo. Avisá al equipo si decidís que solo vas a preparar uno. No subas claves, capturas del panel ni registros privados.
+## 01 · Crear el micro cruceño para la Calle del Caos
 
-```sh
-git add public/models/perrito.glb
-git commit -m "Agrega cachorro de Nochebuena"
-git push origin demo
-```
+**Cambio de consigna. La aventura es Me derrito, camba.** Pausá el cachorro y empezá por el micro. Si ya generaste el perrito guardalo como extra, no gastes en repetirlo.
+- [ ] Cloná el repositorio, usá `git switch demo` y trabajá solo en public/models y demo. 
+- [ ] Generá en tu Tripo, si tenés saldo, un modelo texturizado de máximo 8.000 triángulos. Prompt sugerido en inglés.
 
-Repetí con los demás archivos y abrí un PR de demo hacia main. Al añadir archivos a una sesión de Vite reiniciá `npm run dev` para actualizar el manifiesto. La segunda prioridad es probar la demo y preparar el guion de DEMO.md.
+> One short public transit minibus from Santa Cruz de la Sierra Bolivia, white body, thick emerald green and yellow stripes, dark tinted windows, rounded retro front, black wheels, luggage rack with wrapped Christmas presents, warm holiday lights, collectible painted wooden toy style, isolated on plain background, no logos, no floor.
 
-## 1 · public/models/perrito.glb
+- [ ] Exportá en GLB, sin Draco ni base, ruedas abajo y frente hacia +X. Guardá en `public/models/micro.glb`. Si mira hacia +Z indicá el giro en el PR.
+- [ ] Hacé `git add public/models/micro.glb`, `git commit -m "Micro cruceño navideño"`, `git push origin demo`. Abrí PR a main y anotá cualquier problema. Si tarda o el modelo en código es mejor, priorizá las pruebas.
 
-Altura en el mundo 1,15. Presupuesto objetivo 6.500 triángulos. Debe leerse de frente y desde arriba, con hocico claro y orejas oscuras.
+## 02 · Preparar el puesto de somó y la heladera abierta
 
-> Cute small golden brown puppy, floppy chocolate ears, big shiny black eyes, red collar with gold bell, short chubby paws, standing on four legs, adorable stylized Christmas toy, rounded matte painted clay, bright colors, one isolated figure without base.
+**Reemplaza panetón y ventilador.** Si ya tenés el ventilador, podés incluirlo para el mercado. No dupliques modelos. 
+- [ ] Un GLB por objeto, con texturas, sin base ni Draco, caras al frente +Z, Y arriba. 6.000 triángulos objetivo. Usá la rama demo.
+- [ ] `public/models/cart.glb`. Prompt en inglés.
 
-## 2 · public/models/paneton.glb
+> Bolivian street vendor cart, striped turquoise and ivory awning, two wooden wheels, a large glass dispenser of golden corn drink, small cups, ice, hand-painted red star, Christmas garland, colorful toy-like rounded low poly game prop, no signage, no floor.
 
-Altura 0,7. Objetivo 3.500 triángulos. Que se reconozca la fruta desde arriba.
+- [ ] `public/models/fridge.glb`. Prompt en inglés.
 
-> One festive tall round golden brown Italian panettone bread with domed top, chocolate chips and colorful candied fruit, red pleated paper cup with gold stars, stylized rounded painted toy food, no plate, no lettering.
+> Standing retro turquoise fridge with one open door, frosted shelves holding sparkling blue ice blocks and a tiny Christmas tree, rounded festive collectible toy, front view, no base.
 
-## 3 · public/models/ventilador.glb
-
-Altura 1,4. Objetivo 5.000 triángulos. Silueta limpia con aspas grandes.
-
-> Single retro vintage turquoise electric desk fan with three thick aqua blades, ivory safety grill, rounded pedestal, orange center, stylized painted toy, no cord, no text.
-
-Copito, Sofía, el árbol, el horno, los regalos y los muebles se hacen directamente en Three.js. No gastes créditos en ellos.
+- [ ] Subí los GLB elegidos a demo y pedí revisión. Avisá si hay problemas con Tripo. Ya existen versiones jugables en código.

@@ -1,26 +1,18 @@
-# Persona 2 · Presentación y pruebas
+# Equipo de presentación · Karen
 
-Trabajá solo en esta rama y en los archivos DEMO.md y demo/. La persona 1 se encarga del código y los modelos.
+## 03 · Presentar Me derrito, camba en 40 segundos
 
-```sh
-git clone https://github.com/Adriana-HS/copito.git
-cd copito
-git switch demo
-```
+Actualizá `demo/pitch.md` en la rama demo. Ya no usamos vueltas temporales.
+- [ ] Abrí con la carta de Sofía. Ella quiere conocer la nieve y en Santa Cruz hace 36 °C.
+- [ ] Presentá a Copito, el muñequito que se cayó del trineo. Explicá cómo el tamaño cambia su velocidad, fuerza y capacidad para cruzar por huecos.
+- [ ] Mostrá que usar habilidades consume nieve. Contá la decisión entre tomar un atajo caliente o buscar hielo.
+- [ ] Cronometrá 40 segundos y registrá quién juega y quién habla. Subí el guion en demo.
 
-1. Minutos 0–15. Prepará en demo/pitch.md un guion hablado de 40 segundos. Abrí con «¿Cuánto dura un muñeco de nieve en Santa Cruz?». Mostrá una vuelta de 15 segundos y cómo la copia sigue trabajando sola. Cerrá con el deseo de Sofía de ver nieve. Ensayá con cronómetro.
-2. Minutos 15–35. Anotá en demo/pruebas.md el equipo de presentación, navegador, resolución y controles preferidos. Revisá la consigna del jurado y prepará la presentación sin depender de internet.
-3. Minutos 35–55. Cuando el juego esté disponible en main, guardá tus cambios y actualizá la rama con los comandos de abajo. Probá con alguien que no conozca el juego. Anotá si entiende la segunda vuelta, cómo gana, qué le cuesta y si pudo reiniciar. Avisá enseguida si hay fallos, con pasos y captura.
-4. Minutos 55–75. Grabá una partida ganadora como respaldo local. Ensayá la demo en el equipo final, con sonido, sin conexión y en pantalla completa. Guardá el video fuera de Git.
+## 04 · Probar plaza, micros, mercado y barrio de Sofía
 
-```sh
-git add DEMO.md demo/
-git commit -m "Prepara presentación y plan de pruebas"
-git push -u origin demo
-git fetch origin
-git merge origin/main
-npm ci
-npm run dev
-```
-
-Para cerrar, subí las notas finales a demo y abrí un pull request a main. No hace falta generar modelos ni gastar créditos.
+El juego definitivo es **Me derrito, camba**. Cuando esté la aventura en main y tengas tus cambios guardados usá `git switch demo`, `git fetch origin`, `git merge origin/main`, `npm ci`, `npm run dev`.
+- [ ] Verificá sombra, calor, hielo, daño del tráfico y que adelgazar cambie velocidad y tamaño.
+- [ ] Usá impulso, bola, deslizamiento, congelación y rodar. Revisá cuánto gastan.
+- [ ] Llegá a la casa de Sofía y probá también derretirte y reintentar. Probá teclado, sonido y pantalla completa.
+- [ ] Anotá navegador, FPS percibidos, tiempos y errores reproducibles en demo/pruebas.md. Avisá si hay bloqueos.
+- [ ] Grabá una victoria como respaldo en el equipo de demo, fuera de Git. Prepará presentación sin internet.
